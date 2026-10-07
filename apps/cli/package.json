@@ -1,6 +1,7 @@
 {
   "name": "@secretshield/cli",
   "version": "0.1.0",
+  "type": "module",
   "description": "Blazing fast CLI secret scanner and pre-commit hook runner",
   "bin": {
     "shield": "./dist/cli.js"

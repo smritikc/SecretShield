@@ -9,5 +9,8 @@ export default defineConfig({
   clean: true,
   splitting: false,
   sourcemap: false,
-  minify: false
+  minify: false,
+  outExtension() {
+    return { js: '.js' };
+  }
 });
