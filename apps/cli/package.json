@@ -1,0 +1,28 @@
+{
+  "name": "@secretshield/cli",
+  "version": "0.1.0",
+  "description": "Blazing fast CLI secret scanner and pre-commit hook runner",
+  "bin": {
+    "shield": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@secretshield/detectors": "workspace:*",
+    "@secretshield/remediation": "workspace:*",
+    "chalk": "^5.4.1",
+    "commander": "^13.1.0",
+    "fast-glob": "^3.3.3",
+    "ora": "^8.2.0"
+  },
+  "devDependencies": {
+    "@secretshield/config": "workspace:*",
+    "@types/node": "^22.13.9",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2"
+  }
+}

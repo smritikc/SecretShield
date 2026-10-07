@@ -1,0 +1,71 @@
+# ==========================================
+# SecretShield .gitignore
+# Prevents any sensitive data, build artifacts,
+# or dependency caches from being committed
+# ==========================================
+
+# Environment variables & secrets (NEVER COMMIT REAL VALUES)
+.env
+.env.*
+.env*.local
+!.env.example
+
+# Private keys, certificates, & credentials
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cert
+*.crt
+id_rsa
+id_ecdsa
+id_ed25519
+
+# SQLite / Database local files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build artifacts & compilation caches
+dist/
+build/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+.vite/
+
+# Prisma client generated artifacts
+packages/db/src/generated/
+
+# Testing & Coverage
+coverage/
+*.lcov
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Test corpus containing intentional secret signatures
+test-corpus/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+.idea/

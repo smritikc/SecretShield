@@ -1,0 +1,26 @@
+{
+  "name": "@secretshield/github-bot",
+  "version": "0.1.0",
+  "description": "GitHub App Webhook Bot for automated PR secret scanning and inline alerts",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsup src/server.ts --format esm",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@octokit/rest": "^21.1.1",
+    "@octokit/webhooks": "^13.7.4",
+    "@secretshield/db": "workspace:*",
+    "@secretshield/detectors": "workspace:*",
+    "@secretshield/remediation": "workspace:*",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1"
+  },
+  "devDependencies": {
+    "@secretshield/config": "workspace:*",
+    "@types/node": "^22.13.9",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2"
+  }
+}

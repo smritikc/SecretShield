@@ -1,0 +1,91 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Severity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum FindingStatus {
+  OPEN
+  RESOLVED
+  FALSE_POSITIVE
+  REVOKED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  githubId  String?  @unique
+  username  String
+  name      String?
+  avatarUrl String?
+  email     String?
+  createdAt DateTime @default(now())
+}
+
+model Repository {
+  id            String    @id @default(uuid())
+  name          String
+  fullName      String    @unique
+  owner         String
+  url           String?
+  defaultBranch String    @default("main")
+  scans         Scan[]
+  findings      Finding[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Scan {
+  id            String    @id @default(uuid())
+  repositoryId  String
+  repository    Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  commitSha     String?
+  branch        String?
+  trigger       String    @default("cli") // 'cli', 'pr', 'push', 'manual'
+  status        String    @default("completed") // 'pending', 'scanning', 'completed', 'failed'
+  totalFindings Int       @default(0)
+  durationMs    Int       @default(0)
+  findings      Finding[]
+  scannedAt     DateTime  @default(now())
+}
+
+model Finding {
+  id              String        @id @default(uuid())
+  scanId          String?
+  scan            Scan?         @relation(fields: [scanId], references: [id], onDelete: SetNull)
+  repositoryId    String
+  repository      Repository    @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  ruleId          String
+  ruleName        String
+  category        String
+  severity        String        // 'critical', 'high', 'medium', 'low'
+  filePath        String
+  lineNumber      Int
+  column          Int           @default(1)
+  maskedSecret    String
+  fingerprint     String        // SHA-256 (Never raw secret)
+  entropy         Float         @default(0)
+  confidence      String        @default("high") // 'high', 'medium', 'low'
+  confidenceScore Int           @default(80)
+  snippet         String
+  status          String        @default("OPEN") // 'OPEN', 'RESOLVED', 'FALSE_POSITIVE', 'REVOKED'
+  remediationHint String?
+  revokeUrl       String?
+  author          String?
+  commitSha       String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([repositoryId])
+  @@index([fingerprint])
+  @@index([status])
+}
