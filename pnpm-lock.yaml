@@ -28,13 +28,19 @@ importers:
         version: 3.2.7(@types/node@22.20.5)(jiti@2.7.0)(tsx@4.23.15)
 
   apps/cli:
-    dependencies:
+    devDependencies:
+      '@secretshield/config':
+        specifier: workspace:*
+        version: link:../../packages/config
       '@secretshield/detectors':
         specifier: workspace:*
         version: link:../../packages/detectors
       '@secretshield/remediation':
         specifier: workspace:*
         version: link:../../packages/remediation
+      '@types/node':
+        specifier: ^22.13.9
+        version: 22.20.5
       chalk:
         specifier: ^5.4.1
         version: 5.6.2
@@ -47,13 +53,6 @@ importers:
       ora:
         specifier: ^8.2.0
         version: 8.2.0
-    devDependencies:
-      '@secretshield/config':
-        specifier: workspace:*
-        version: link:../../packages/config
-      '@types/node':
-        specifier: ^22.13.9
-        version: 22.20.5
       tsup:
         specifier: ^8.4.0
         version: 8.5.1(jiti@2.7.0)(postcss@8.5.29)(tsx@4.23.15)(typescript@5.9.3)

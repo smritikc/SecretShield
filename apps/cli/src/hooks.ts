@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import chalk from 'chalk';
 
+function shellQuote(value: string): string {
+  return `'${value.replace(/'/g, "'\\''")}'`;
+}
+
 export function installPreCommitHook(): void {
   const gitDir = path.resolve(process.cwd(), '.git');
   if (!fs.existsSync(gitDir)) {
@@ -15,12 +19,20 @@ export function installPreCommitHook(): void {
   }
 
   const hookPath = path.join(hooksDir, 'pre-commit');
+  const installedCliPath = path.join(hooksDir, 'secretshield-cli.cjs');
+  const cliPath = process.argv[1];
+  if (!cliPath) {
+    console.error(chalk.red('❌ Error: Could not resolve the SecretShield CLI path.'));
+    process.exit(1);
+  }
+  fs.copyFileSync(path.resolve(cliPath), installedCliPath);
+
   const hookScript = `#!/usr/bin/env sh
 # SecretShield pre-commit hook
 # Prevents accidental commits containing credentials and tokens
 
 echo "🛡️  SecretShield: Scanning staged files for secrets..."
-npx --yes @secretshield/cli scan --staged
+node ${shellQuote(installedCliPath)} scan --staged
 
 if [ $? -ne 0 ]; then
   echo ""

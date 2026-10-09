@@ -7,7 +7,8 @@
     "dev": "turbo run dev",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "clean": "turbo run clean"
+    "clean": "turbo run clean",
+    "install-hook": "pnpm build && node apps/cli/dist/cli.cjs install-hook"
   },
   "devDependencies": {
     "@secretshield/config": "workspace:*",

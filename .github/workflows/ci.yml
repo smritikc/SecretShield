@@ -34,7 +34,7 @@ jobs:
         run: pnpm --filter @secretshield/cli build
 
       - name: Run secret scan (fail on high+critical)
-        run: node apps/cli/dist/cli.js scan . --sarif --output results.sarif --fail-on high
+        run: node apps/cli/dist/cli.cjs scan . --sarif --output results.sarif --fail-on high
 
       - name: Upload SARIF to GitHub Code Scanning
         uses: github/codeql-action/upload-sarif@v3

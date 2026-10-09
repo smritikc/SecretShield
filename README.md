@@ -21,7 +21,7 @@ SecretShield scans code using a 5-layer detection pipeline:
 ```
 secret-shield/
 ├── apps/
-│   ├── cli/           # npx @secretshield/cli — pre-commit hook, CI scanner
+│   ├── cli/           # Local CLI — pre-commit hook, CI scanner
 │   ├── github-bot/    # Fastify webhook server for PR scanning & alerts
 │   └── dashboard/     # Next.js live playground + findings UI
 ├── packages/
@@ -38,21 +38,31 @@ secret-shield/
 # Install
 pnpm install
 
-# Build the detection engine
-pnpm --filter @secretshield/detectors build
+# Build the workspace
+pnpm build
 
 # Scan your current directory
-node apps/cli/dist/cli.js scan .
+node apps/cli/dist/cli.cjs scan .
 
 # Scan only staged git files (pre-commit)
-node apps/cli/dist/cli.js scan --staged
+node apps/cli/dist/cli.cjs scan --staged
 
-# Install the pre-commit hook
-node apps/cli/dist/cli.js install-hook
+# Build the workspace and install the pre-commit hook
+pnpm install-hook
 
 # Export SARIF for GitHub Code Scanning
-node apps/cli/dist/cli.js scan . --sarif --output results.sarif
+node apps/cli/dist/cli.cjs scan . --sarif --output results.sarif
 ```
+
+## Use in an Existing Project
+
+After the CLI package is published to npm, run this from the root of your Git repository to install the pre-commit hook:
+
+```bash
+npx --yes @secretshield/cli install-hook
+```
+
+To scan the repository manually, run `npx --yes @secretshield/cli scan .` from its root.
 
 ## Supported Rules (18 built-in)
 
