@@ -2,7 +2,7 @@
 
 > High-performance multi-layer secret & credential leak scanner for codebases, PRs, and git history.
 
-[![CI](https://github.com/your-org/secret-shield/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/secret-shield/actions)
+[![CI](https://github.com/smritikc/SecretShield/actions/workflows/ci.yml/badge.svg)](https://github.com/smritikc/SecretShield/actions)
 
 ## What it detects
 

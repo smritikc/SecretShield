@@ -1,0 +1,5 @@
+# SecretShield ignore rules
+test-corpus/**
+**/*.test.ts
+apps/dashboard/src/app/page.tsx
+packages/detectors/src/masker.ts
