@@ -10,7 +10,7 @@ import { installPreCommitHook } from './hooks.js';
 
 const program = new Command();
 const scanner = new ScannerService();
-
+// hjhjhjhj
 program
   .name('shield')
   .description('🛡️  SecretShield — High-speed leaked secret & credential scanner')
