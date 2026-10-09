@@ -23,7 +23,7 @@ describe('Remediation Engine', () => {
       revokeUrl: 'https://console.aws.amazon.com/iam/home#/security_credentials'
     }
   };
-// changes
+// chang
   it('generates a remediation plan with rotation steps and env variable suggestion', () => {
     const plan = generateRemediationPlan(mockAwsFinding);
     expect(plan.envVarNameSuggested).toBe('AWS_ACCESS_KEY_ID');
