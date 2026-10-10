@@ -1,15 +1,27 @@
 {
-  "name": "@secretshield/cli",
+  "name": "@smriti111kc/secretshield",
   "version": "0.1.0",
-  "type": "module",
   "description": "Blazing fast CLI secret scanner and pre-commit hook runner",
   "bin": {
-    "shield": "./dist/cli.cjs"
+    "shield": "dist/cli.js",
+    "secretshield": "dist/cli.js"
   },
-  "main": "./dist/cli.cjs",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/cli.js",
   "files": [
     "dist"
   ],
+  "keywords": [
+    "secret-scanner",
+    "security",
+    "credentials",
+    "devtools",
+    "pre-commit",
+    "sarif"
+  ],
+  "homepage": "https://github.com/smritikc/SecretShield",
   "publishConfig": {
     "access": "public"
   },

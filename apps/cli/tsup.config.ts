@@ -12,6 +12,6 @@ export default defineConfig({
   sourcemap: false,
   minify: false,
   outExtension() {
-    return { js: '.cjs' };
+    return { js: '.js' };
   }
 });
