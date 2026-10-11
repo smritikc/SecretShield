@@ -25,6 +25,7 @@ program
   .option('--sarif', 'Output results in OASIS SARIF v2.1.0 format (for GitHub Code Scanning)')
   .option('--output <file>', 'Write output to specified file path')
   .option('--fail-on <severity>', 'Exit with error code 1 if findings meet or exceed severity', 'high')
+  .option('--no-gitignore', 'Do not respect .gitignore rules')
   .action(async (targetPath = '.', options) => {
     const isJson = options.json;
     const isSarif = options.sarif;
@@ -40,11 +41,13 @@ program
       let result;
       if (options.staged) {
         result = await scanner.scanStaged({
-          minSeverity: options.minSeverity as Severity
+          minSeverity: options.minSeverity as Severity,
+          respectGitignore: options.gitignore
         });
       } else {
         result = await scanner.scanPath(targetPath, {
-          minSeverity: options.minSeverity as Severity
+          minSeverity: options.minSeverity as Severity,
+          respectGitignore: options.gitignore
         });
       }
 
@@ -121,7 +124,7 @@ program
     printBanner();
     const spinner = ora('Generating sanitized .env.example template...').start();
     try {
-      const result = await scanner.scanPath(targetPath);
+      const result = await scanner.scanPath(targetPath, { respectGitignore: false });
       const envResult = generateEnvExample(result.findings);
 
       fs.writeFileSync(options.output, envResult.envExampleContent, 'utf-8');

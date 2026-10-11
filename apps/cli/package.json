@@ -41,5 +41,8 @@
     "ora": "^8.2.0",
     "tsup": "^8.4.0",
     "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "ignore": "^7.0.12"
   }
 }
